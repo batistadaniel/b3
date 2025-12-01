@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================= */
+/* 1. LAYOUT PRINCIPAL (BODY) */
+/* ========================================= */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #9c9797;
+    display: flex; 
+    height: 100vh;
+    margin: 0; 
+    overflow: hidden;
+}
+
+.content {
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    height: 100%; 
+    overflow: hidden;
+}
+
+/* ========================================= */
+/* 2. MENU LATERAL (ASIDE) */
+/* ========================================= */
+.menu-container {
+    width: 60px; /* COLAPSADO: Largura inicial */
+    height: 100vh;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    transition: width 0.3s ease; 
+    overflow-x: hidden;
+}
+
+.menu-lateral {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.menu-itens {
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.menu-item {
+    /* CORREÇÃO: Apenas padding vertical para permitir centralização perfeita no estado colapsado */
+    padding: 15px 18px; 
+    border-bottom: 1px solid #ddd;
+    cursor: pointer; 
+}
+
+/* Estado de Seleção / Hover Padrão */
+.menu-item-ativo,
+.menu-item:not(.titulo-menu-item):hover {
+    background-color: #00a2ff;
+}
+
+.menu-item-ativo .link-menu-item,
+.menu-item:not(.titulo-menu-item):hover .link-menu-item {
+    color: #ffffff;
+}
+
+/* Item de Configurações Fixo no Rodapé */
+.menu-item-bottom {
+    margin-top: auto; 
+    border-bottom: none; 
+    border-top: 1px solid #ddd;
+}
+
+/* Links e Itens - Base */
+.link-menu-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    text-decoration: none;
+    color: #000000;
+    cursor: pointer;
+    justify-content: center; /* Centraliza o ícone (COLAPSADO) */
+    
+    /* Padding horizontal zero no estado colapsado */
+    padding: 0 0; 
+    transition: justify-content 0.3s ease, padding 0.3s ease;
+}
+
+.logo-item {
+    height: 24px;
+    width: 24px;
+    margin-left: 0;
+}
+
+.descricao-item {
+    white-space: nowrap;
+    opacity: 0; 
+    font-size: 18px;
+    transition: opacity 0.3s ease;
+}
+
+/* HOVER (EXPANSÃO) */
+.menu-container:hover {
+    width: 220px;
+}
+
+.descricao-item {
+    display: none; /* Oculta inicialmente */
+}
+.menu-container:hover .descricao-item {
+    opacity: 1;
+    display: block;
+}
+
+.menu-container:hover .link-menu-item {
+    justify-content: flex-start; /* Alinha à esquerda */
+    /* Aplica o padding horizontal na expansão */
+    padding: 0 10px; 
+}
+
+
+/* ========================================= */
+/* 3. HEADER (FIXO) */
+/* ========================================= */
+.header {
+    height: 55px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    
+    position: fixed;
+    top: 0;
+    
+    /* ESTADO INICIAL (COLAPSADO: 60px) */
+    left: 60px; 
+    width: calc(100% - 60px); 
+
+    /* Transição suave para left e width (CORRETO) */
+    transition: left 0.3s ease, width 0.3s ease;
+    
+    /* Layout interno */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* Header - Conteúdo Esquerdo */
+.header-left {
+    display: flex;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+}
+
+.chevron-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+}
+
+/* Header - Conteúdo Central (Data/Hora - Fixo no centro) */
+.header-center {
+    position: absolute; 
+    left: 50%;
+    transform: translateX(-50%); 
+    text-align: center;
+    color: #555;
+}
+
+/* Header - Conteúdo Direito (Input de Pesquisa) */
+.header-right input[type="text"] {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    width: 200px;
+}
+
+/* ========================================= */
+/* 4. MAPA (MAIN CONTENT) */
+/* ========================================= */
+.main-content {
+    width: 100%; 
+    height: 100vh; 
+    padding-top: 55px; 
+    overflow: hidden; 
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}

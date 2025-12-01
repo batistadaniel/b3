@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="style.css">
+    <title>Teste</title>
+</head>
+<body>
+    <!-- <header class="top-info" id="top-info"></header> -->
+
+    <aside class="menu-container" id="menuContainer">
+        <nav class="menu-lateral">
+            <ul class="menu-itens">
+                <li class="menu-item titulo-menu-item">
+                    <a href="" class="link-menu-item">
+                        <img src="./icons/camadas-off.png" alt="" class="logo-item">
+                        <label class="descricao-item">titulo</label>
+                    </a>
+                </li>
+                <li class="menu-item menu-item-ativo"> 
+                    <a href="" class="link-menu-item">
+                        <img src="./icons/map-off.png" alt="" class="logo-item">
+                        <label class="descricao-item">Mapa</label>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="" class="link-menu-item">
+                        <img src="./icons/camadas-off.png" alt="" class="logo-item">
+                        <label class="descricao-item">Camadas</label>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="" class="link-menu-item">
+                        <img src="./icons/horario-off.png" alt="" class="logo-item">
+                        <label class="descricao-item">Linhas e Horários</label>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="" class="link-menu-item">
+                        <img src="./icons/favorito-on.png" alt="" class="logo-item">
+                        <label class="descricao-item">Favoritos</label>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="" class="link-menu-item">
+                        <img src="./icons/operacional-off.png" alt="" class="logo-item">
+                        <label class="descricao-item">Operacional</label>
+                    </a>
+                </li>
+                <li class="menu-item menu-item-bottom">
+                    <a href="" class="link-menu-item">
+                        <img src="./icons/setting-off.png" alt="" class="logo-item">
+                        <label class="descricao-item">Configurações</label>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="content">
+        <header class="header" id="header">
+            <div class="header-left">
+                <img src="./icons/seta-direita.png" alt="Seta" class="chevron-icon">
+                <span id="headerTitle">Mapa</span>
+            </div>
+        
+            <div class="header-center">
+                <div id="dataHora">--/--/---- 00:00:00</div>
+            </div>
+        
+            <div class="header-right">
+                <input type="text" list="searchOptions" id="searchBoxInput" placeholder="Pesquisar...">
+                <datalist id="searchOptions">
+                    <option value="Opção 1"></option>
+                    <option value="Opção 2"></option>
+                    <option value="Opção 3"></option>
+                    <option value="Opção 4"></option>
+                    <option value="Opção 5"></option>
+                    <option value="Opção 6"></option>
+                    <option value="Opção 7"></option>
+                    <option value="Opção 8"></option>
+                    <option value="Opção 9"></option>
+                    <option value="Opção 10"></option>
+                </datalist>
+            </div>
+        </header>
+    
+        <main class="main-content" id="main-content">
+            <div id="map" class="mapa"></div>
+        </main>
+
+    </div>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
